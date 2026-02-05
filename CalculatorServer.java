@@ -36,11 +36,16 @@ public class CalculatorServer implements Calculator {
 
     public static void main(String[] args) {
         try {
+            // Явно указываем, что RMI должен использовать localhost,
+            // чтобы избежать проблем с адресом вида 172.x.x.x
+            System.setProperty("java.rmi.server.hostname", "127.0.0.1");
+
             CalculatorServer obj = new CalculatorServer();
             Calculator stub = (Calculator) UnicastRemoteObject.exportObject(obj, 0);
 
+            // Создаём локальный RMI‑реестр на порту 1099
             Registry registry = LocateRegistry.createRegistry(1099);
-            registry.bind("Calculator", stub);
+            registry.rebind("Calculator", stub);
 
             System.out.println("Server ready...");
         } catch (Exception e) {
