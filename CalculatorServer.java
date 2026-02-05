@@ -1,6 +1,7 @@
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
+import java.rmi.RemoteException;
 
 public class CalculatorServer implements Calculator {
 
@@ -8,7 +9,7 @@ public class CalculatorServer implements Calculator {
     }
 
     @Override
-    public double calculate(double a, double b, String operation) {
+    public double calculate(double a, double b, String operation) throws RemoteException {
         if (operation == null) {
             System.err.println("Operation is null");
             return Double.NaN;
